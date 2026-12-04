@@ -46,3 +46,25 @@ class ProjectSkillModel(Base):
 
     def __repr__(self):
         return f"<ProjectSkill(id='{self.id}', projectId='{self.projectId}', skillId='{self.skillId}')>"
+
+class ProjectImageModel(Base):
+    __tablename__ = 'PROJECT_IMAGE'
+
+    id = Column("ID", Integer, primary_key=True)
+    projectId = Column("PROJECT_ID", String, ForeignKey('PROJECT.ID'))
+    imageUri = Column("IMAGE_URI", String, nullable=False)
+    displayOrder = Column("DISPLAY_ORDER", Integer, nullable=False, default=0)
+
+    def __repr__(self):
+        return f"<ProjectImage(id='{self.id}', projectId='{self.projectId}', imageUri='{self.imageUri}')>"
+
+class ProjectImageI18nModel(Base):
+    __tablename__ = 'PROJECT_IMAGE_I18N'
+
+    id = Column("ID", Integer, primary_key=True)
+    projectImageId = Column("PROJECT_IMAGE_ID", Integer, ForeignKey('PROJECT_IMAGE.ID'))
+    language = Column("LANGUAGE", String)
+    alt = Column("ALT", String, nullable=False)
+
+    def __repr__(self):
+        return f"<ProjectImageI18n(id='{self.id}', projectImageId='{self.projectImageId}', language='{self.language}')>"

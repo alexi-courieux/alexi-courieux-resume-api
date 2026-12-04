@@ -19,7 +19,16 @@ class ProjectSummarySchema(BaseModel):
     class Config:
         from_attributes = True
 
+class ProjectImageSchema(BaseModel):
+    """One gallery image of a project, with its alt text in the requested language."""
+    uri: str
+    alt: str
+
+    class Config:
+        from_attributes = True
+
 class ProjectSchema(ProjectSummarySchema):
-    """Full project, including the long description and repository link."""
+    """Full project, including the long description, repository link and gallery images (by display order, then URI)."""
     description: str
     repositoryUrl: Optional[str] = None
+    images: List[ProjectImageSchema] = []

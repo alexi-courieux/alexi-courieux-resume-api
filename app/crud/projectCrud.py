@@ -1,7 +1,17 @@
 from sqlalchemy.orm import Session
-from models.projectModel import ProjectI18nModel, ProjectModel
-from schemas.projectSchema import ProjectSchema, ProjectSummarySchema
+from models.projectModel import ProjectI18nModel, ProjectImageI18nModel, ProjectImageModel, ProjectModel
+from schemas.projectSchema import ProjectImageSchema, ProjectSchema, ProjectSummarySchema
 from crud.skillCrud import get_project_skills
+
+def get_project_images(db: Session, project_id: str, language: str) -> list[ProjectImageSchema]:
+    """Gallery images of a project by display order (ties alphabetical by URI), with the alt text in the given language."""
+    results = db.query(ProjectImageModel, ProjectImageI18nModel).\
+        join(ProjectImageI18nModel, ProjectImageI18nModel.projectImageId == ProjectImageModel.id).\
+        filter(ProjectImageModel.projectId == project_id, ProjectImageI18nModel.language == language).\
+        order_by(ProjectImageModel.displayOrder.asc(), ProjectImageModel.imageUri.asc()).\
+        all()
+
+    return [ProjectImageSchema(uri=image.imageUri, alt=i18n.alt) for image, i18n in results]
 
 def _common_fields(db: Session, project: ProjectModel, i18n: ProjectI18nModel, language: str) -> dict:
     return dict(
@@ -28,7 +38,8 @@ def get_project(db: Session, project_id: str, language: str) -> ProjectSchema | 
         return ProjectSchema(
             **_common_fields(db, project, i18n, language),
             description=i18n.description,
-            repositoryUrl=project.repositoryUrl
+            repositoryUrl=project.repositoryUrl,
+            images=get_project_images(db, project.id, language)
         )
     return None
 
