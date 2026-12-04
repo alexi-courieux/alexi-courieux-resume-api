@@ -1,4 +1,4 @@
-FROM perl:5.41.8-slim
+FROM perl:5.44.0-slim
 
 ARG DB_HOST
 ARG DB_PORT
