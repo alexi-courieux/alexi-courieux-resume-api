@@ -64,6 +64,13 @@ alexi-courieux-resume-api
    pip install -r requirements.txt
    ```
 
+   Docker builds install the pinned, hashed `app/requirements.lock.txt`. After changing
+   `app/requirements.txt` (or to pick up security fixes), regenerate it with:
+   ```
+   uv pip compile app/requirements.txt --python-version 3.11 --generate-hashes -o app/requirements.lock.txt
+   ```
+   Check for known CVEs with `pip-audit -r app/requirements.lock.txt --no-deps --disable-pip`.
+
 3. Create an environment file .env and add the following variables:
    ```
    DB_USER=your_db_username
