@@ -31,14 +31,14 @@ jobs:
       - name: Build app image
         run: docker build -t resume-api ./app
       - name: Trivy scan (app image)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: resume-api
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: '1'
       - name: Trivy scan (db base image)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: mysql:8.0
           severity: CRITICAL,HIGH
