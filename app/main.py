@@ -9,6 +9,7 @@ from api.v1.endpoints.portfolioEndpoint import router as portfolio_router
 from core.exceptionHandler import general_exception_handler, http_exception_handler
 from core.database import engine
 from fastapi.responses import HTMLResponse
+from fastapi.openapi.docs import get_redoc_html
 from core.logging import log_filename, logger
 from contextlib import asynccontextmanager
 import threading
@@ -38,7 +39,18 @@ async def lifespan(app: FastAPI):
     
     logger.info("The application is shutting down.")
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(lifespan=lifespan, redoc_url=None)
+
+# FastAPI defaults to the moving `redoc@next` tag, which can change under us; pin a stable build.
+REDOC_JS_URL = "https://cdn.jsdelivr.net/npm/redoc@2.5.1/bundles/redoc.standalone.js"
+
+@app.get("/redoc", include_in_schema=False)
+def redoc_html():
+    return get_redoc_html(
+        openapi_url=app.openapi_url,
+        title=f"{app.title} - ReDoc",
+        redoc_js_url=REDOC_JS_URL,
+    )
 
 app.include_router(experience_router, prefix="/v1/experience", tags=["experience"])
 app.include_router(skill_router, prefix="/v1/skill", tags=["skill"])
