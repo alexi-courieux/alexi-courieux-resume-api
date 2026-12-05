@@ -37,10 +37,12 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: '1'
-      - name: Trivy scan (db base image)
+      - name: Build db image
+        run: docker build -t resume-db ./db
+      - name: Trivy scan (db image)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: mysql:8.0
+          image-ref: resume-db
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: '1'
