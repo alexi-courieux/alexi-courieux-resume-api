@@ -22,8 +22,15 @@ WORKDIR /app
 # Copy the project files
 COPY . /app
 
+# Apply Debian security fixes missing from the base image (openssl, libzstd)
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install dependencies
-RUN pip install --no-cache-dir --require-hashes -r requirements.lock.txt
+RUN pip install --no-cache-dir --require-hashes -r requirements.lock.txt \
+    # setuptools is not needed at runtime; its vendored wheel/jaraco.context are flagged by CVE scans
+    && pip uninstall -y setuptools
 
 
 # Run the startup script
