@@ -24,7 +24,7 @@ UPDATE `PROJECT_IMAGE_I18N` pii JOIN `PROJECT_IMAGE` pi ON pi.`ID` = pii.`PROJEC
 SET pii.`ALT` = 'Farm Register home screen: buttons to register an animal or record an event, a search by work number with a scan mode for stick readers, and a to-do list with deadlines such as a birth to notify and the farm register to print.'
 WHERE pi.`PROJECT_ID` = 'farm-register' AND pi.`IMAGE_URI` = '/images/farm-register/1-herd.png' AND pii.`LANGUAGE` = 'EN';
 UPDATE `PROJECT_IMAGE_I18N` pii JOIN `PROJECT_IMAGE` pi ON pi.`ID` = pii.`PROJECT_IMAGE_ID`
-SET pii.`ALT` = 'Écran d''accueil de Farm Register : des boutons pour enregistrer un animal ou saisir un événement, une recherche par numéro de travail avec un mode lecteur pour les bâtons de lecture, et une liste de tâches avec des échéances comme une naissance à notifier et le registre d''élevage à imprimer.'
+SET pii.`ALT` = 'Écran d''accueil de Farm Register : boutons pour enregistrer un animal ou saisir un événement, recherche par numéro de travail avec mode lecteur, et liste de tâches avec des échéances (naissance à notifier, registre d''élevage à imprimer).'
 WHERE pi.`PROJECT_ID` = 'farm-register' AND pi.`IMAGE_URI` = '/images/farm-register/1-herd.png' AND pii.`LANGUAGE` = 'FR';
 
 -- 2: animals list
@@ -40,7 +40,7 @@ INSERT INTO `PROJECT_IMAGE_I18N` (`PROJECT_IMAGE_ID`, `LANGUAGE`, `ALT`)
 SELECT `ID`, 'EN', 'Animal page for Marguerite, a goat: a warning with the meat and milk withdrawal dates after a treatment, then quick buttons to record milk, weighing, treatment, a note, vaccination, birth, a move or an exit.'
 FROM `PROJECT_IMAGE` WHERE `PROJECT_ID` = 'farm-register' AND `IMAGE_URI` = '/images/farm-register/3-animal.png';
 INSERT INTO `PROJECT_IMAGE_I18N` (`PROJECT_IMAGE_ID`, `LANGUAGE`, `ALT`)
-SELECT `ID`, 'FR', 'Fiche de Marguerite, une chèvre : un avertissement avec les dates de délai d''attente pour la viande et le lait après un traitement, puis des boutons de saisie rapide pour le lait, la pesée, un traitement, une note, une vaccination, une naissance, un déplacement ou une sortie.'
+SELECT `ID`, 'FR', 'Fiche de Marguerite, une chèvre : un avertissement avec les délais d''attente pour la viande et le lait après un traitement, puis des boutons de saisie rapide (lait, pesée, traitement, note, vaccination, naissance, déplacement, sortie).'
 FROM `PROJECT_IMAGE` WHERE `PROJECT_ID` = 'farm-register' AND `IMAGE_URI` = '/images/farm-register/3-animal.png';
 
 -- 4: record panel
@@ -72,7 +72,7 @@ UPDATE `PROJECT_IMAGE_I18N` pii JOIN `PROJECT_IMAGE` pi ON pi.`ID` = pii.`PROJEC
 SET pii.`ALT` = 'The "Online sharing and copy" settings: a note that the farm is only on this device and works without an account, the benefits of going online, a "Put the farm online" button, and the start of the list of people using the register.'
 WHERE pi.`PROJECT_ID` = 'farm-register' AND pi.`IMAGE_URI` = '/images/farm-register/6-sharing.png' AND pii.`LANGUAGE` = 'EN';
 UPDATE `PROJECT_IMAGE_I18N` pii JOIN `PROJECT_IMAGE` pi ON pi.`ID` = pii.`PROJECT_IMAGE_ID`
-SET pii.`ALT` = 'Les réglages « Partage en ligne et copie » : une note indiquant que l''élevage n''est que sur cet appareil et fonctionne sans compte, les avantages de la mise en ligne, un bouton « Mettre l''élevage en ligne », et le début de la liste des personnes qui utilisent le registre.'
+SET pii.`ALT` = 'Réglages « Partage en ligne et copie » : une note indiquant que l''élevage n''est que sur cet appareil et fonctionne sans compte, les avantages de la mise en ligne, et un bouton « Mettre l''élevage en ligne ».'
 WHERE pi.`PROJECT_ID` = 'farm-register' AND pi.`IMAGE_URI` = '/images/farm-register/6-sharing.png' AND pii.`LANGUAGE` = 'FR';
 
 COMMIT;
