@@ -1,4 +1,4 @@
-FROM mysql:8.4
+FROM mysql:26.10
 
 # Define build-time arguments
 ARG DB_NAME
